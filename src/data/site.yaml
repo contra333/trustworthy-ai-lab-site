@@ -1,0 +1,42 @@
+title: Trustworthy AI Lab
+question: When can we trust AI systems?  
+introduction:
+- We study AI systems under uncertainty and changing conditions, with a focus on understanding when their predictions and decisions
+  can be trusted. 
+- As AI becomes part of increasingly important decisions, knowing when it can be relied on is as important as improving what it can
+  do. 
+navigation:
+- label: Home
+  url: https://sites.google.com/view/hye-young-jung/home
+- label: Professor
+  url: https://sites.google.com/view/hye-young-jung/professor
+- label: People
+  url: https://sites.google.com/view/hye-young-jung/people
+- label: Photos
+  url: https://sites.google.com/view/hye-young-jung/photos
+- label: Contact
+  url: https://sites.google.com/view/hye-young-jung/contact
+join_us:
+  title: Join Us 
+  description:
+  - We welcome students who want to grow as researchers in machine learning and trustworthy AI.
+  - Students in our lab learn to formulate research questions, develop hypotheses, design rigorous experiments, interpret results, and
+    communicate original research. We encourage students who aim to develop independent research for leading international AI/ML/NLP
+    venues.
+  - "Research Training\n Foundations → First Research Project → Top-Conference Research Training → Student-Led Research → Research Leadership"
+  venues_title: Target venues
+  venues:
+  - ICLR · ICML · NeurIPS · AAAI · AISTATS · UAI · KDD
+  - ACL · EMNLP · NAACL · EACL · AACL-IJCNLP · COLING
+  tracks:
+  - Track A. Representation Learning, OOD & Distribution Shift
+  - 'Track B. Foundation Models: Reliability, Reasoning & Alignment'
+  - Track C. Data Integrity, Robustness & AI Security
+  - 'Track D. Physical AI: Uncertainty, Decision-Making & Safety'
+footer: '[hyjunglove@hanyang.ac.kr]   |   [031-400-5463]'
+backgrounds:
+  contact: raw_backup/images/66602d514326608485baba36d91e27bb163f09d2d49d04b55e72e37eca0853d3.png
+  home: raw_backup/images/4286a450e44b759c38e4ad9258ee68985ceea05c461ac937b535cf2a1a59a9ef.png
+  people: raw_backup/images/7c0949dc44e719b6ae1aceafe3bcef5f7fff421a5265ecd70d46966c43b264ac.jpeg
+  photos: raw_backup/images/390c5e3b12c487bc01809143f120e706fc0e3c42b01d563cc82ab3708e8aa562.jpeg
+  professor: raw_backup/images/665edbbd13f18f5e8a3036342393a999cce18afdc67e13e5a0a7e15581f89fab.jpeg

@@ -1,0 +1,25 @@
+title: Research
+themes:
+- title: Uncertainty & Decision-Making
+  question: How can uncertainty, confidence, calibration, prediction risk, and abstention help us determine whether an AI prediction
+    or decision can be trusted?
+- title: AI under Change
+  question: How do AI predictions and uncertainty change when data, models, tasks, or environments change?
+- title: Failure, Anomaly & Safety
+  question: How can we recognize unexpected or unsafe behavior, including out-of-distribution inputs, anomalies, hallucinations, and
+    unreliable or manipulated data?
+applications:
+  title: Application Areas
+  areas: Foundation Models & LLMs · Physical AI & Robotics · Financial AI & Risk · Healthcare & BioAI · AI Security & Data Integrity
+  description: These domains provide diverse real-world settings in which uncertainty, distribution shift, and failure become critical
+    to the reliable use of AI.
+current:
+  title: Current Research
+  projects:
+  - title: Training, Representation, and OOD Detection
+    question: How do training choices change the representation geometry used by uncertainty and OOD detectors?
+  - title: Uncertainty and Abstention in LLMs
+    question: What does a language model know about whether a question can be answered, and why does that knowledge not always lead
+      to abstention?
+  - title: Data Integrity and Poisoning Detection
+    question: How can suspicious training data be identified when clean reference data or known attack detectors are unavailable?
