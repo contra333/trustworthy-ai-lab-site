@@ -17,3 +17,7 @@
 - `src/data/`: 교수님·멤버·뉴스·사진·연구 분야 YAML/JSON 데이터
 - `scripts/audit_gate.py`: 금지 CSS/색상·내부 경로 누출·WCAG 명암비/최소 폰트 실측 자동 게이트
 - `STATUS.md`, `experiments.md`: 라운드별 진행 상태 및 워커 실험/감사 기록
+
+## Round 1 기준선 실행
+
+`npm ci` 후 Python Playwright 환경에서 `npm run build`를 실행한다. 빌드는 Astro 생성, Impeccable 검사, DOM 감사 게이트를 모두 포함한다. `python3 scripts/test_audit_gate.py`는 정상 빌드와 의도적 위반을 확인한다. 설치/하위 경로 설정/검사 한계는 [감사 게이트 안내](docs/audit_gate.md), 실제 결과는 [구축 보고서](docs/scaffold_gate_report.md)를 참조한다.
