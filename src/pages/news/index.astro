@@ -1,0 +1,77 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadYaml } from "../../lib/data";
+import { clean, expandedNews } from "../../lib/format";
+
+const news = loadYaml<any>("news");
+const paperUrl = news.recent.links[0].url;
+
+type NewsEntry = {
+  text: string;
+  month: number;
+  order: number;
+  lang: "en" | "ko";
+};
+
+const byYear: Record<string, NewsEntry[]> = {};
+const addEntry = (year: string, month: number, text: string, order: number, lang: "en" | "ko") => {
+  (byYear[year] ||= []).push({ text, month, order, lang });
+};
+
+let seq = 0;
+for (const raw of news.recent.items as string[]) {
+  const text = clean(raw);
+  const m = text.match(/^\[(\d{4})\.(\d{2})\]/);
+  if (m) addEntry(m[1], Number(m[2]), text, seq++, "en");
+}
+for (const text of expandedNews(news.expanded.items as string[])) {
+  const m = text.match(/(\d{4})\.(\d{2})/);
+  if (m) addEntry(m[1], Number(m[2]), text, seq++, "ko");
+}
+for (const year of Object.keys(byYear)) {
+  byYear[year].sort((a, b) => b.month - a.month || a.order - b.order);
+}
+for (const [year, items] of Object.entries(news.archive as Record<string, string[]>)) {
+  byYear[year] = items.map((raw, i) => ({
+    text: clean(raw),
+    month: 0,
+    order: i,
+    lang: "ko" as const,
+  }));
+}
+
+const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
+---
+
+<BaseLayout title="News" current="News">
+  <div class="shell">
+    <h1>News</h1>
+    <nav class="jump-links" aria-label="News years">
+      {years.map((year) => (
+        <a href={`#year-${year}`}>{year}</a>
+      ))}
+    </nav>
+    {years.map((year) => (
+      <section class="section rail" aria-labelledby={`year-${year}`}>
+        <h2 class="year" id={`year-${year}`}>
+          {year}
+        </h2>
+        <ul class="rail-body stack">
+          {byYear[year].map((entry) => (
+            <li class="record" lang={entry.lang}>
+              {entry.text.includes("[paper]") ? (
+                <>
+                  {entry.text.split("[paper]")[0]}
+                  <a href={paperUrl}>[paper]</a>
+                  {entry.text.split("[paper]")[1]}
+                </>
+              ) : (
+                entry.text
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

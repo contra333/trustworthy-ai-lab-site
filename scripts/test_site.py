@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 BASE = '/' + (os.environ.get('SITE_BASE') or os.environ.get('BASE_PATH', '')).strip('/')
 BASE = BASE.rstrip('/')
-ROUTES = ('', 'professor/', 'people/', 'photos/', 'contact/', 'publications/', 'news/archive/')
+ROUTES = ('', 'news/', 'professor/', 'people/', 'photos/', 'contact/', 'publications/')
 data = json.loads(subprocess.check_output([
     'node', '--input-type=module', '-e',
     "import fs from 'node:fs'; import yaml from 'js-yaml'; console.log(JSON.stringify(Object.fromEntries(['site','research','people','photos','news','contact'].map(n=>[n,yaml.load(fs.readFileSync('src/data/'+n+'.yaml','utf8'))]))));"
@@ -56,7 +56,7 @@ try:
                         summary = page.locator('.mobile-menu summary')
                         summary.focus()
                         page.keyboard.press('Enter')
-                        assert page.locator('.mobile-menu[open] nav a:visible').count() == 5
+                        assert page.locator('.mobile-menu[open] nav a:visible').count() == 6
                         page.keyboard.press('Enter')
                     for link in page.locator('a[href]').evaluate_all('(items)=>items.map(a=>a.getAttribute("href"))'):
                         if not link.startswith('/'):
@@ -74,11 +74,7 @@ try:
             for item in [*data['research']['themes'], *data['research']['current']['projects']]:
                 assert normal(item['title']) in home and normal(item['question']) in home
             assert page.locator('.training li').count() == 5
-            assert page.locator('.disclosure li').count() == 8
-            assert not page.locator('.disclosure').get_attribute('open')
-            news_text = normal(' '.join(page.locator('.disclosure li').all_text_contents()))
-            for item in data['news']['expanded']['items']:
-                assert normal(item) in news_text
+            assert page.locator('.disclosure').count() == 0
             page.goto(f'{origin}{BASE}/photos/')
             assert page.locator('figure').count() == 40
             assert page.locator('figure img').count() == 69
@@ -92,12 +88,14 @@ try:
             assert all(text.strip() for text in page.locator('.bibliography p').all_text_contents())
             for item in data['people']['publications']:
                 assert normal(item.lstrip().lstrip('·')) in normal(page.locator('main').inner_text())
-            page.goto(f'{origin}{BASE}/news/archive/')
-            assert page.locator('main li').count() == 54
-            archive = normal(page.locator('main').text_content())
+            page.goto(f'{origin}{BASE}/news/')
+            assert page.locator('main li').count() == 65
+            news_page = normal(page.locator('main').text_content())
+            for item in data['news']['expanded']['items']:
+                assert normal(item) in news_page
             for items in data['news']['archive'].values():
                 for item in items:
-                    assert normal(item) in archive
+                    assert normal(item) in news_page
             page.goto(f'{origin}{BASE}/contact/')
             contact = normal(page.locator('main').text_content())
             for item in data['contact']['paragraphs'][:3]:
