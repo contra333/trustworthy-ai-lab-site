@@ -120,31 +120,49 @@ h2[lang="ko"] {
 }
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-block: 24px;
+  gap: 16px 24px;
+  padding-block: 30px;
 }
 .brand {
-  font-size: 1.375rem;
+  font-size: 1.875rem;
   font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-decoration: none;
+  white-space: nowrap;
 }
 .desktop-nav {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  gap: 8px 36px;
 }
-.desktop-nav a,
+.desktop-nav a {
+  font-size: 1.4375rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.desktop-nav a:hover {
+  color: var(--teal);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
 .mobile-menu a {
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   font-weight: 600;
   text-decoration: none;
 }
 .desktop-nav a[aria-current],
 .mobile-menu a[aria-current] {
+  color: var(--teal);
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
 }
 .mobile-menu {
   display: none;
@@ -207,7 +225,7 @@ main {
 }
 .hero h1 {
   grid-column: 1 / -1;
-  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-size: clamp(2.5rem, 6.1vw, 6.125rem);
   line-height: 1.08;
   max-width: none;
   text-wrap: initial;
@@ -392,35 +410,48 @@ main {
 .profile-contact a {
   font-weight: 600;
 }
+.contact-main {
+  display: flex;
+  align-items: center;
+  padding-top: 96px;
+  padding-bottom: 24px;
+}
+.contact-page {
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
 .contact-dl {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 16px 28px;
-  margin: 44px 0 0;
-  padding-top: 32px;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px 32px;
+  margin: 48px 0 0;
+  padding-top: 36px;
   border-top: 1px solid var(--rule);
 }
 .contact-page h1 {
-  font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+  font-size: clamp(2.75rem, 4.8vw, 4.5rem);
+  line-height: 1.1;
 }
 .contact-copy .contact-lead {
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
-  line-height: 1.55;
+  font-size: clamp(1.625rem, 2.3vw, 2.1875rem);
+  line-height: 1.5;
   font-weight: 600;
   color: var(--ink);
-  max-width: 42ch;
+  max-width: none;
 }
 .contact-copy p + p {
-  font-size: clamp(1.1875rem, 1.7vw, 1.375rem);
-  line-height: 1.7;
+  font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+  line-height: 1.65;
   color: var(--secondary);
-  margin-top: 20px;
-  max-width: 48ch;
+  margin-top: 24px;
+  max-width: none;
 }
 .contact-dl dt,
 .contact-dl dd,
 .contact-dl a {
-  font-size: 1.3125rem;
+  font-size: 1.625rem;
+  line-height: 1.5;
 }
 .contact-dl a {
   font-weight: 600;
@@ -491,63 +522,117 @@ main {
   gap: 8px 24px;
   margin-bottom: 48px;
 }
-.photos-year-heading {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 28px;
-}
 .albums {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 44px 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 52px 28px;
   align-items: start;
 }
-.album-multi {
-  grid-column: 1 / -1;
+.album {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
-.album-pair {
-  grid-column: span 2;
-}
-.album-images {
-  display: grid;
-  gap: 24px;
-}
-.album-multi .album-images {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: start;
-}
-.album-pair .album-images {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.album-frame {
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border-radius: 4px;
+.album-stage {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
   background: var(--paper);
+  overflow: hidden;
 }
-.album-frame img {
+.album-slide {
+  display: none;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
+}
+.album-slide[data-active="true"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.album-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.carousel-btn:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.carousel-prev {
+  left: 8px;
+}
+.carousel-next {
+  right: 8px;
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 14px;
+  margin-top: 14px;
+}
+.carousel-dots-spacer {
+  height: 14px;
+  margin-top: 14px;
+}
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--secondary);
+  background: var(--paper);
+  padding: 0;
+  cursor: pointer;
+}
+.carousel-dot[aria-pressed="true"] {
+  background: var(--teal);
+  border: 0;
+}
+.carousel-dot:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
 }
 .album-caption {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 12px;
+  gap: 6px;
+  margin-top: 14px;
 }
 .album-date {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
 }
 .album-title {
-  font-size: 1.125rem;
-  line-height: 1.45;
+  font-size: 1.375rem;
+  line-height: 1.42;
   font-weight: 600;
   color: var(--ink);
   white-space: pre-line;
@@ -588,6 +673,20 @@ main {
 .page-title {
   margin-bottom: 48px;
 }
+@media (max-width: 1200px) {
+  .brand {
+    font-size: 1.5rem;
+  }
+  .desktop-nav {
+    gap: 22px;
+  }
+  .desktop-nav a {
+    font-size: 1.25rem;
+  }
+  .albums {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 @media (max-width: 1023px) {
   .shell {
     width: calc(100% - 64px);
@@ -595,25 +694,28 @@ main {
   .section {
     margin-block: 64px;
   }
+  .brand {
+    font-size: 1.25rem;
+  }
   .desktop-nav {
-    gap: 16px;
+    gap: 14px;
+  }
+  .desktop-nav a {
+    font-size: 1.0625rem;
   }
   .site-header {
     gap: 16px;
   }
   .people-grid,
-  .albums,
-  .album-multi .album-images {
+  .albums {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .album-pair {
-    grid-column: 1 / -1;
   }
   .hero h1 {
     white-space: normal;
     text-wrap: balance;
   }
-  .rail {
+  .rail,
+  .contact-page {
     grid-template-columns: 200px minmax(0, 1fr);
     gap: 24px;
   }
@@ -733,10 +835,26 @@ main {
   .dark-section {
     padding: 48px 20px;
   }
-  .profile-main {
+  .profile-main,
+  .contact-main {
     display: block;
     padding-top: 32px;
     padding-bottom: 0;
+  }
+  .contact-page {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .contact-dl {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+  .contact-dl dt,
+  .contact-dl dd,
+  .contact-dl a {
+    font-size: 1.1875rem;
   }
   .profile {
     grid-template-columns: 1fr;
@@ -776,14 +894,13 @@ main {
   .people-grid,
   .albums {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 36px;
   }
-  .album-multi .album-images,
-  .album-pair .album-images {
-    grid-template-columns: 1fr;
+  .album-date {
+    font-size: 0.9375rem;
   }
-  .album-pair {
-    grid-column: 1;
+  .album-title {
+    font-size: 1.1875rem;
   }
   .site-footer {
     flex-direction: column;

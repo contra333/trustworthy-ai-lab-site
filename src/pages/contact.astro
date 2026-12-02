@@ -4,7 +4,12 @@ import { loadYaml } from "../lib/data";
 const contact = loadYaml<any>("contact");
 ---
 
-<BaseLayout title="Contact" current="Contact">
+<BaseLayout
+  title="Contact"
+  current="Contact"
+  showFooterContact={false}
+  mainClass="contact-main"
+>
   <div class="shell rail contact-page">
     <h1>Contact</h1>
     <div class="rail-body">

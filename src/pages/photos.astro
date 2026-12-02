@@ -3,60 +3,130 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { loadYaml } from "../lib/data";
 import { photo } from "../lib/photos";
-import { caption, splitCaption, yearOf } from "../lib/format";
+import { caption, splitCaption } from "../lib/format";
 const { albums } = loadYaml<any>("photos");
-const years = [
-  ...new Set<string>(albums.map((album: any) => yearOf(album.caption))),
-];
 ---
 
 <BaseLayout title="Photos" current="Photos">
   <div class="shell">
-    <h1>Photos</h1>
-    <nav class="jump-links" aria-label="Photo years">
-      {years.map((year) => (
-        <a href={`#year-${year}`}>{year}</a>
-      ))}
-    </nav>
-    {years.map((year) => (
-      <section class="section photos-year" aria-labelledby={`year-${year}`}>
-        <h2 class="photos-year-heading" id={`year-${year}`}>{year}</h2>
-        <div class="albums">
-          {albums
-            .filter((album: any) => yearOf(album.caption) === year)
-            .map((album: any) => {
-              const { date, title } = splitCaption(album.caption);
-              return (
-                <figure
-                  class:list={[
-                    "album",
-                    { "album-multi": album.images.length > 1 },
-                    { "album-pair": album.images.length === 2 },
-                  ]}
+    <h1 class="page-title">Photos</h1>
+    <div class="albums">
+      {albums.map((album: any, albumIdx: number) => {
+        const { date, title } = splitCaption(album.caption);
+        const isMulti = album.images.length > 1;
+        return (
+          <figure
+            class:list={["album", { "album-multi": isMulti }]}
+            data-carousel={isMulti ? "true" : undefined}
+            data-index="0"
+          >
+            <div class="album-stage">
+              {album.images.map((path: string, imgIdx: number) => (
+                <div
+                  class="album-slide"
+                  data-slide={imgIdx}
+                  data-active={imgIdx === 0 ? "true" : "false"}
                 >
-                  <div class="album-images">
-                    {album.images.map((path: string) => (
-                      <div class="album-frame">
-                        <Image
-                          src={photo(path)}
-                          alt={caption(album.caption)}
-                          lang="ko"
-                          width={Math.min(800, photo(path).width)}
-                          format="webp"
-                          loading="lazy"
-                        />
-                      </div>
-                    ))}
-                  </div>
-                  <figcaption class="album-caption">
-                    {date && <span class="album-date">{date}</span>}
-                    <span class="album-title" lang="ko">{title}</span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-        </div>
-      </section>
-    ))}
+                  <Image
+                    src={photo(path)}
+                    alt={caption(album.caption)}
+                    lang="ko"
+                    width={Math.min(900, photo(path).width)}
+                    format="webp"
+                    loading={albumIdx < 8 && imgIdx === 0 ? "eager" : "lazy"}
+                  />
+                </div>
+              ))}
+              {isMulti && (
+                <>
+                  <button
+                    type="button"
+                    class="carousel-btn carousel-prev"
+                    aria-label="Previous photo"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    class="carousel-btn carousel-next"
+                    aria-label="Next photo"
+                  >
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                </>
+              )}
+            </div>
+            {isMulti ? (
+              <div class="carousel-dots" role="group" aria-label="Album slides">
+                {album.images.map((_: string, imgIdx: number) => (
+                  <button
+                    type="button"
+                    class="carousel-dot"
+                    data-slide={imgIdx}
+                    aria-label={`Photo ${imgIdx + 1} of ${album.images.length}`}
+                    aria-pressed={imgIdx === 0 ? "true" : "false"}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div class="carousel-dots-spacer" aria-hidden="true" />
+            )}
+            <figcaption class="album-caption">
+              {date && <span class="album-date">{date}</span>}
+              <span class="album-title" lang="ko">{title}</span>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
   </div>
+  <script>
+    document.querySelectorAll('[data-carousel="true"]').forEach((album) => {
+      const slides = Array.from(album.querySelectorAll(".album-slide"));
+      const dots = Array.from(album.querySelectorAll(".carousel-dot"));
+      const show = (nextIndex: number) => {
+        const idx = (nextIndex + slides.length) % slides.length;
+        album.setAttribute("data-index", String(idx));
+        slides.forEach((s, i) =>
+          s.setAttribute("data-active", i === idx ? "true" : "false"),
+        );
+        dots.forEach((d, i) =>
+          d.setAttribute("aria-pressed", i === idx ? "true" : "false"),
+        );
+      };
+      album.querySelector(".carousel-prev")?.addEventListener("click", () => {
+        show(Number(album.getAttribute("data-index") || "0") - 1);
+      });
+      album.querySelector(".carousel-next")?.addEventListener("click", () => {
+        show(Number(album.getAttribute("data-index") || "0") + 1);
+      });
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => show(i));
+      });
+    });
+  </script>
 </BaseLayout>
