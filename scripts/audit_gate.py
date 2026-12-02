@@ -16,7 +16,23 @@ import sys
 import threading
 from urllib.parse import unquote, urlsplit, quote
 
-LEAK = re.compile(r'/home/|C:\\Users|\\\\wsl|\.(?:md|json|py)\b|\b(?:AGENTS|STATUS)\b|visual_design|palettes|scratch|raw_backup', re.I)
+VIEWPORTS = (320, 390, 768, 1024, 1440)
+PATH_PATTERN = r'/home/|/mnt/[a-z]/|[a-z]:[\\/]+Users\b|file:///|\\+wsl|/tmp/|src/data/|raw_backup'
+CONTENT_PATTERN = r'\b(?:AGENTS|STATUS|experiments)\.md\b|visual_design|palettes/|/scratch|scratchpad|\.(?:md|json|py|ya?ml|astro|toml|env)\b'
+PATH_LEAK = re.compile(PATH_PATTERN, re.I)
+INTERNAL_NAME = re.compile(r'\b(?:AGENTS|STATUS|experiments)\.md\b|visual_design|palettes/|/scratch|scratchpad', re.I)
+CONTENT_LEAK = re.compile(CONTENT_PATTERN, re.I)
+RAW_EXTENSIONS = {'.css', '.js', '.mjs', '.svg', '.xml', '.txt', '.webmanifest'}
+
+
+def github_link(value):
+    parsed = urlsplit(value)
+    return parsed.scheme == 'https' and parsed.hostname == 'github.com'
+
+
+def leaked(value, external=False):
+    value = unquote(html.unescape(value))
+    return PATH_LEAK.search(value) or INTERNAL_NAME.search(value) or (not external and CONTENT_LEAK.search(value))
 
 
 class PublicHTML(HTMLParser):
@@ -24,36 +40,55 @@ class PublicHTML(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.hidden = 0
         self.values = []
+        self.tags = []
 
     def handle_starttag(self, tag, attrs):
         # All published attributes, even aria/data attributes, are inspectable.
-        self.values.extend(value for _, value in attrs if value)
+        self.values.extend((value, name == 'href' and github_link(value)) for name, value in attrs if value)
+        if tag not in ('area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'):
+            self.tags.append((tag, dict(attrs)))
         if tag in ('script', 'style'):
             self.hidden += 1
 
     def handle_endtag(self, tag):
+        for index in range(len(self.tags) - 1, -1, -1):
+            if self.tags[index][0] == tag:
+                del self.tags[index:]
+                break
         if tag in ('script', 'style'):
             self.hidden = max(0, self.hidden - 1)
 
     def handle_data(self, data):
         if not self.hidden:
-            self.values.append(data)
+            self.values.append((data, any(tag == 'a' and github_link(attrs.get('href', '')) for tag, attrs in self.tags)))
+
+    def handle_comment(self, data):
+        self.values.append((data, False))
 
 
 def audit(root, base='/'):
     findings = []
     pages = sorted(root.rglob('*.html'))
     if not pages:
-        return [{'rule': 'missing-build', 'file': str(root), 'detail': 'No built HTML found'}], 0
+        return [{'rule': 'missing-build', 'file': str(root), 'detail': 'No built HTML found'}], 0, []
     for path in pages:
         parser = PublicHTML()
         source = path.read_text(encoding='utf-8')
         parser.feed(source)
-        for value in parser.values:
-            value = unquote(html.unescape(value))
-            match = LEAK.search(value)
-            if match:
+        for value, external in parser.values:
+            if leaked(value, external):
                 findings.append({'rule': 'internal-leak', 'file': str(path.relative_to(root)), 'detail': value[:200]})
+    raw_pattern = re.compile(PATH_PATTERN.encode('ascii'), re.I)
+    for path in sorted(root.rglob('*')):
+        if path.is_file() and path.suffix.lower() in RAW_EXTENSIONS:
+            data = path.read_bytes().replace(b'\\/', b'/')
+            match = raw_pattern.search(data)
+            if match:
+                findings.append({'rule': 'artifact-path-leak', 'file': str(path.relative_to(root)), 'detail': match.group().decode('ascii')})
+    # A published leak already blocks deployment. Do not execute its scripts;
+    # report explicitly that the DOM stage has not run on this failure path.
+    if findings:
+        return findings, len(pages), []
     # Static declarations catch prohibited CSS even if a selector is unused.
     for path in [*pages, *sorted(root.rglob('*.css'))]:
         source = path.read_text(encoding='utf-8')
@@ -82,7 +117,7 @@ def audit(root, base='/'):
         with sync_playwright() as p:
             browser = p.chromium.launch()
             try:
-                for width in (390, 1280):
+                for width in VIEWPORTS:
                     page = browser.new_page(viewport={'width': width, 'height': 900}, device_scale_factor=1)
                     # Audits are local and deterministic; do not silently fetch external styling.
                     page.route('**/*', lambda route: route.continue_() if urlsplit(route.request.url).hostname == '127.0.0.1' else route.abort())
@@ -94,7 +129,7 @@ def audit(root, base='/'):
                         url = f'http://127.0.0.1:{server.server_port}{base}/{quote(path.relative_to(root).as_posix())}'
                         page.goto(url, wait_until='networkidle')
                         page.evaluate('document.fonts.ready')
-                        for finding in page.evaluate(Path(__file__).with_name('audit_dom.js').read_text()):
+                        for finding in page.evaluate(Path(__file__).with_name('audit_dom.js').read_text(), {'pathPattern': PATH_PATTERN, 'contentPattern': CONTENT_PATTERN, 'internalNamePattern': INTERNAL_NAME.pattern}):
                             findings.append({**finding, 'file': str(path.relative_to(root)), 'viewport': width})
                         for error in errors:
                             findings.append({'rule': 'resource-error', 'file': str(path.relative_to(root)), 'detail': error, 'viewport': width})
@@ -105,7 +140,7 @@ def audit(root, base='/'):
         server.shutdown()
         server.server_close()
         thread.join()
-    return findings, len(pages)
+    return findings, len(pages), list(VIEWPORTS)
 
 
 def main():
@@ -114,10 +149,10 @@ def main():
     parser.add_argument('--base', default=os.environ.get('BASE_PATH', '/'))
     args = parser.parse_args()
     try:
-        findings, pages = audit(Path(args.directory).resolve(), args.base)
+        findings, pages, measured = audit(Path(args.directory).resolve(), args.base)
     except Exception as error:
-        findings, pages = [{'rule': 'audit-error', 'detail': str(error)}], 0
-    result = {'status': 'FAIL' if findings else 'PASS', 'pages': pages, 'viewports': [390, 1280], 'violations': len(findings), 'findings': findings}
+        findings, pages, measured = [{'rule': 'audit-error', 'detail': str(error)}], 0, []
+    result = {'status': 'FAIL' if findings else 'PASS', 'pages': pages, 'viewports': list(VIEWPORTS), 'measured_viewports': measured, 'violations': len(findings), 'findings': findings}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     print(f"{result['status']}: {pages} pages, {len(findings)} violations", file=sys.stderr)
     for finding in findings:

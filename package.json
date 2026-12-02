@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build && npm run audit:slop && npm run audit:gate",
     "preview": "astro preview",
-    "audit:slop": "impeccable detect dist/",
+    "audit:slop": "IMPECCABLE_HOME=./.cache/impeccable impeccable detect dist/",
     "audit:gate": "python3 scripts/audit_gate.py dist/",
     "test:gate": "python3 scripts/test_audit_gate.py"
   },
