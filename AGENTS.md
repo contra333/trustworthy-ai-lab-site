@@ -10,7 +10,7 @@
    - 카드·박스 왼쪽 컬러 세로 바 (`border-left` ≥ 2px 강조색) 금지
    - 제목 위 둥근 사각형 아이콘 타일, 카드 중첩, 보라색 그라데이션 금지
    - WCAG 명암비 4.5:1 미만의 흐릿한 하단 글자/출처 및 12px 미만 텍스트 금지
-   - 공개 산출물에 내부 파일명·로컬 경로(`/home/`, `C:\Users`, `\\wsl`, `.md`, `.json`, `AGENTS`, `STATUS`, `visual_design`, `palettes`, `scratch` 등) 노출 금지
+   - 공개 산출물에 내부 파일명·로컬 경로 패턴(`/home/`, `/mnt/[a-z]/`, `C:\Users`, `file:///`, `\\wsl`, `/tmp/`, `src/data/`, `raw_backup`, `AGENTS.md`, `STATUS.md`, `experiments.md`, `visual_design`, `palettes/`, `/scratch`, `scratchpad` 등) 노출 금지 *(주의: `"LLM agents"`, `"from scratch"`, `"status"` 같은 일반 연구 영어 단어는 과탐하지 않는다)*
 
 ## 작업·검증 절차
 
