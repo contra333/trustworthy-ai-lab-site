@@ -25,7 +25,7 @@ const training = site.join_us.description[2]
       <Image
         src={hero}
         alt=""
-        width={720}
+        width={960}
         format="webp"
         loading="eager"
         fetchpriority="high"
@@ -80,6 +80,12 @@ const training = site.join_us.description[2]
                   <a href={news.recent.links[0].url}>[paper]</a>
                   {match[2].split("[paper]")[1]}
                 </>
+              ) : match[2].includes("(SSCI). ") ? (
+                <>
+                  {match[2].split("(SSCI). ")[0]}(SSCI).
+                  <br />
+                  {match[2].split("(SSCI). ")[1]}
+                </>
               ) : (
                 match[2]
               )}
@@ -93,9 +99,17 @@ const training = site.join_us.description[2]
     <div class="shell rail">
       <h2 id="join">{site.join_us.title}</h2>
       <div class="rail-body">
-        {site.join_us.description.slice(0, 2).map((text: string) => (
-          <p>{text}</p>
-        ))}
+        {site.join_us.description.slice(0, 2).map((text: string) =>
+          text.includes("original research. ") ? (
+            <p>
+              {text.split("original research. ")[0]}original research.
+              <br />
+              {text.split("original research. ")[1]}
+            </p>
+          ) : (
+            <p>{text}</p>
+          ),
+        )}
         <h3>Research Training</h3>
         <ol class="training">
           {training.map((step: string) => (
