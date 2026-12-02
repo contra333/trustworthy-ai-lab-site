@@ -61,6 +61,8 @@ class PublicHTML(HTMLParser):
     def handle_data(self, data):
         if not self.hidden:
             self.values.append((data, any(tag == 'a' and github_link(attrs.get('href', '')) for tag, attrs in self.tags)))
+        elif PATH_LEAK.search(data.replace('\\/', '/')) or INTERNAL_NAME.search(data):
+            self.values.append((data, True))
 
     def handle_comment(self, data):
         self.values.append((data, False))
