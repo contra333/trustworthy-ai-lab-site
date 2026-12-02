@@ -1,4 +1,128 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import hero from "../assets/hero-topo.png";
+import { loadYaml } from "../lib/data";
+import { clean, expandedNews, href } from "../lib/format";
+const site = loadYaml<any>("site"),
+  research = loadYaml<any>("research"),
+  news = loadYaml<any>("news");
+const training = site.join_us.description[2]
+  .split("\n")[1]
+  .split("→")
+  .map((step: string) => step.trim());
 ---
-<BaseLayout title="Trustworthy AI Lab" />
+
+<BaseLayout title="Trustworthy AI Lab" current="Home">
+  <div class="shell hero">
+    <div>
+      <h1>{site.question}</h1>
+      {site.introduction.map((text: string) => (
+        <p>{text}</p>
+      ))}
+    </div>
+    <Image
+      src={hero}
+      alt=""
+      width={720}
+      format="webp"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+  <section class="shell section rail" aria-labelledby="research">
+    <h2 id="research">Research</h2>
+    <div class="rail-body stack">
+      {research.themes.map((theme: any) => (
+        <article class="record">
+          <h3>{theme.title}</h3>
+          <p>{theme.question}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="shell section rail" aria-labelledby="applications">
+    <h2 id="applications">{research.applications.title}</h2>
+    <div class="rail-body">
+      <ul class="stack application-list" role="list">
+        {research.applications.areas.split(" · ").map((area: string) => (
+          <li class="record">{area}</li>
+        ))}
+      </ul>
+      <p style="margin-top:24px">{research.applications.description}</p>
+    </div>
+  </section>
+  <section class="shell section rail" aria-labelledby="current">
+    <h2 id="current">{research.current.title}</h2>
+    <div class="rail-body stack">
+      {research.current.projects.map((project: any) => (
+        <article class="record">
+          <h3>{project.title}</h3>
+          <p>{project.question}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="shell section rail" aria-labelledby="recent">
+    <h2 id="recent">{news.recent.title}</h2>
+    <ul class="rail-body news-list stack">
+      {news.recent.items.map((text: string) => {
+        const match = clean(text).match(/^\[([^\]]+)\]\s*(.*)$/s)!;
+        return (
+          <li class="news-row">
+            <span class="date">{match[1]}</span>
+            <p>
+              {match[2].includes("[paper]") ? (
+                <>
+                  {match[2].split("[paper]")[0]}
+                  <a href={news.recent.links[0].url}>[paper]</a>
+                  {match[2].split("[paper]")[1]}
+                </>
+              ) : (
+                match[2]
+              )}
+            </p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+  <section class="dark-section" aria-labelledby="join">
+    <div class="shell rail">
+      <h2 id="join">{site.join_us.title}</h2>
+      <div class="rail-body">
+        {site.join_us.description.slice(0, 2).map((text: string) => (
+          <p>{text}</p>
+        ))}
+        <h3>Research Training</h3>
+        <ol class="training">
+          {training.map((step: string) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+        <h3>{site.join_us.venues_title}</h3>
+        {site.join_us.venues.map((text: string) => (
+          <p>{text}</p>
+        ))}
+        <ul class="tracks">
+          {site.join_us.tracks.map((track: string) => (
+            <li>{track}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="shell section">
+    <details class="disclosure" lang="ko">
+      <summary>{news.expanded.title}</summary>
+      <ul class="stack">
+        {expandedNews(news.expanded.items).map((text) => (
+          <li>{text}</li>
+        ))}
+      </ul>
+    </details>
+    <a class="archive-link" href={href("news/archive/")}>
+      Previous News Archive (2021–2024)
+    </a>
+  </section>
+</BaseLayout>

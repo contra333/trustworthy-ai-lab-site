@@ -148,7 +148,7 @@ def audit(root, base='/'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('directory', nargs='?', default='dist')
-    parser.add_argument('--base', default=os.environ.get('BASE_PATH', '/'))
+    parser.add_argument('--base', default=os.environ.get('SITE_BASE') or os.environ.get('BASE_PATH', '/'))
     args = parser.parse_args()
     try:
         findings, pages, measured = audit(Path(args.directory).resolve(), args.base)

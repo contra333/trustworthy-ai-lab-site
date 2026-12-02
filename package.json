@@ -8,8 +8,22 @@
     "preview": "astro preview",
     "audit:slop": "IMPECCABLE_HOME=./.cache/impeccable impeccable detect dist/",
     "audit:gate": "python3 scripts/audit_gate.py dist/",
-    "test:gate": "python3 scripts/test_audit_gate.py"
+    "test:gate": "python3 scripts/test_audit_gate.py",
+    "test:site": "python3 scripts/test_site.py",
+    "format": "prettier --plugin=prettier-plugin-astro --write \"src/**/*.{astro,css,ts}\" astro.config.mjs"
   },
-  "dependencies": { "astro": "5.18.2", "js-yaml": "4.1.1" },
-  "devDependencies": { "impeccable": "4.13.0" }
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/noto-serif-kr": "^5.3.1",
+    "@fontsource/pretendard": "^5.3.0",
+    "@fontsource/source-sans-3": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.1",
+    "astro": "5.18.2",
+    "js-yaml": "4.1.1"
+  },
+  "devDependencies": {
+    "impeccable": "4.13.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-astro": "^1.1.2"
+  }
 }

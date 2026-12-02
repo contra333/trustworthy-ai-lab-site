@@ -1,4 +1,30 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadYaml } from "../lib/data";
+const contact = loadYaml<any>("contact");
 ---
-<BaseLayout title="Contact" />
+
+<BaseLayout title="Contact" current="Contact">
+  <div class="shell rail">
+    <h1>Contact</h1>
+    <div class="rail-body">
+      <div lang="ko">
+        <p>{contact.paragraphs[0]}</p>
+        <p>
+          {contact.paragraphs[1]} {contact.paragraphs[2]}
+        </p>
+      </div>
+      <dl class="contact-dl">
+        <dt>Email</dt>
+        <dd>
+          <a href="mailto:hyjunglove@hanyang.ac.kr">hyjunglove@hanyang.ac.kr</a>
+        </dd>
+        <dt>Office</dt>
+        <dd>
+          <a href="tel:+82314005463">031-400-5463</a>
+        </dd>
+      </dl>
+      <a href={contact.links[0].url}>moyeonlab.com</a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadYaml } from "../lib/data";
+import { publications } from "../lib/format";
+const groups = publications(loadYaml<any>("people").publications);
+---
+
+<BaseLayout title="Publications">
+  <div class="shell">
+    <h1>Publications</h1>
+    {groups.map((group) => (
+      <section class="section rail">
+        <h2 class="year">{group.year}</h2>
+        <ol class="rail-body bibliography stack">
+          {group.papers.map((paper) => (
+            <li
+              class="record"
+              lang={/[가-힣]/.test(paper.title + paper.citation) ? "ko" : "en"}
+            >
+              <h3>{paper.title}</h3>
+              <p>{paper.citation}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

@@ -1,4 +1,53 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { loadYaml } from "../lib/data";
+import { photo } from "../lib/photos";
+import { caption, yearOf } from "../lib/format";
+const { albums } = loadYaml<any>("photos");
+const years = [
+  ...new Set<string>(albums.map((album: any) => yearOf(album.caption))),
+];
 ---
-<BaseLayout title="Photos" />
+
+<BaseLayout title="Photos" current="Photos">
+  <div class="shell">
+    <h1>Photos</h1>
+    <nav class="jump-links" aria-label="Photo years">
+      {years.map((year) => (
+        <a href={`#year-${year}`}>{year}</a>
+      ))}
+    </nav>
+    {years.map((year) => (
+      <section class="section" aria-labelledby={`year-${year}`}>
+        <h2 id={`year-${year}`}>{year}</h2>
+        <div class="albums">
+          {albums
+            .filter((album: any) => yearOf(album.caption) === year)
+            .map((album: any) => (
+              <figure
+                class:list={[
+                  "album",
+                  { "album-multi": album.images.length > 1 },
+                ]}
+              >
+                <div class="album-images">
+                  {album.images.map((path: string) => (
+                    <Image
+                      src={photo(path)}
+                      alt={caption(album.caption)}
+                      lang="ko"
+                      width={Math.min(900, photo(path).width)}
+                      format="webp"
+                      loading="lazy"
+                    />
+                  ))}
+                </div>
+                <figcaption lang="ko">{caption(album.caption)}</figcaption>
+              </figure>
+            ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

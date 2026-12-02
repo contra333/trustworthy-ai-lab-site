@@ -1,4 +1,49 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import { loadYaml } from "../lib/data";
+import { photo } from "../lib/photos";
+import { href } from "../lib/format";
+const { professor } = loadYaml<any>("people");
+const [appointment, department] = professor.appointment
+  .normalize("NFKC")
+  .trim()
+  .split("\n");
 ---
-<BaseLayout title="Professor" />
+
+<BaseLayout title="Professor" current="Professor">
+  <div class="shell profile">
+    <div class="profile-intro">
+      <h1>{professor.name}</h1>
+      <p class="appointment">{appointment}</p>
+      <p>{department}</p>
+    </div>
+    <div class="profile-image">
+      <Image
+        src={photo(professor.portrait)}
+        alt={professor.name}
+        width={560}
+        format="webp"
+        loading="eager"
+      />
+    </div>
+    <div class="profile-contact">
+      <dl>
+        <dt>Email</dt>
+        <dd>
+          <a href="mailto:hyjunglove@hanyang.ac.kr">hyjunglove@hanyang.ac.kr</a>
+        </dd>
+        <dt>Office</dt>
+        <dd>
+          <a href="tel:+82314005463">031-400-5463</a>
+        </dd>
+      </dl>
+      <div class="related">
+        <a href={href("publications/")}>Publications</a>
+        <a lang="ko" href={professor.links[1].url}>
+          {professor.links[1].label}
+        </a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

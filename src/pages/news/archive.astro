@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadYaml } from "../../lib/data";
+const { archive } = loadYaml<any>("news");
+const years = Object.keys(archive).sort().reverse();
+---
+
+<BaseLayout title="Previous News Archive (2021–2024)">
+  <div class="shell">
+    <h1>Previous News Archive (2021–2024)</h1>
+    <nav class="jump-links" aria-label="News years">
+      {years.map((year) => (
+        <a href={`#year-${year}`}>{year}</a>
+      ))}
+    </nav>
+    {years.map((year) => (
+      <section class="section rail" aria-labelledby={`year-${year}`}>
+        <h2 class="year" id={`year-${year}`}>
+          {year}
+        </h2>
+        <ul class="rail-body stack" lang="ko">
+          {archive[year].map((text: string) => (
+            <li class="record">{text}</li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

@@ -19,7 +19,7 @@ class AuditGateTests(unittest.TestCase):
     def test_clean_build(self):
         code, report = self.run_gate(ROOT / 'dist')
         self.assertEqual(code, 0, report)
-        self.assertGreaterEqual(report['pages'], 5)
+        self.assertEqual(report['pages'], 7)
         self.assertEqual(report['viewports'], [320, 390, 768, 1024, 1440])
 
     def fixture(self, body, css='', files=None):
