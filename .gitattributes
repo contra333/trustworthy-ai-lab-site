@@ -1,0 +1,2 @@
+# Preserve the official vendored skill release verbatim (including Windows CRLF).
+.agents/skills/impeccable/** -whitespace

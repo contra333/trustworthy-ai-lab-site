@@ -1,0 +1,15 @@
+{
+  "name": "trustworthy-ai-lab-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && npm run audit:slop && npm run audit:gate",
+    "preview": "astro preview",
+    "audit:slop": "IMPECCABLE_HOME=./.cache/impeccable impeccable detect dist/",
+    "audit:gate": "python3 scripts/audit_gate.py dist/",
+    "test:gate": "python3 scripts/test_audit_gate.py"
+  },
+  "dependencies": { "astro": "5.18.2", "js-yaml": "4.1.1" },
+  "devDependencies": { "impeccable": "4.13.0" }
+}

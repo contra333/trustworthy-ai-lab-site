@@ -1,0 +1,10 @@
+- label: Home
+  path: ''
+- label: Professor
+  path: professor/
+- label: People
+  path: people/
+- label: Photos
+  path: photos/
+- label: Contact
+  path: contact/
