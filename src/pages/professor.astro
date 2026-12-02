@@ -11,7 +11,12 @@ const [appointment, department] = professor.appointment
   .split("\n");
 ---
 
-<BaseLayout title="Professor" current="Professor">
+<BaseLayout
+  title="Professor"
+  current="Professor"
+  showFooterContact={false}
+  mainClass="profile-main"
+>
   <div class="shell profile">
     <div class="profile-intro">
       <h1>{professor.name}</h1>

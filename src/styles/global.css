@@ -332,19 +332,26 @@ main {
   gap: 32px;
   flex-wrap: wrap;
 }
+.profile-main {
+  display: flex;
+  align-items: center;
+  padding-top: 84px;
+  padding-bottom: 24px;
+}
 .profile {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 32px 40px;
-  align-items: start;
+  gap: 36px 48px;
+  align-items: center;
 }
 .profile-intro,
 .profile-contact {
   grid-column: 1 / span 6;
 }
 .profile-intro h1 {
-  font-size: clamp(2.75rem, 4.5vw, 3.75rem);
-  margin-bottom: 24px;
+  font-size: clamp(2.75rem, 4.8vw, 4.5rem);
+  line-height: 1.1;
+  margin-bottom: 26px;
 }
 .profile-image {
   grid-column: 7 / span 6;
@@ -357,29 +364,33 @@ main {
   object-position: top;
 }
 .appointment {
-  font-size: 1.625rem;
-  line-height: 1.35;
+  font-size: 1.875rem;
+  line-height: 1.38;
   font-weight: 600;
 }
 .department {
-  font-size: 1.375rem;
-  line-height: 1.45;
+  font-size: 1.5625rem;
+  line-height: 1.48;
   color: var(--secondary);
-  margin-top: 8px;
+  margin-top: 10px;
 }
 .profile-contact dl {
   display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 12px 24px;
-  margin: 8px 0 32px;
-  padding-block: 24px;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px 28px;
+  margin: 12px 0 36px;
+  padding-block: 28px;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 .profile-contact dt,
 .profile-contact dd,
 .profile-contact a {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+.profile-contact a {
+  font-weight: 600;
 }
 .contact-dl {
   display: grid;
@@ -425,11 +436,12 @@ main {
 }
 .related {
   display: flex;
-  gap: 28px;
+  gap: 36px;
   flex-wrap: wrap;
 }
 .related a {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
   font-weight: 600;
 }
 .group-title {
@@ -721,9 +733,26 @@ main {
   .dark-section {
     padding: 48px 20px;
   }
+  .profile-main {
+    display: block;
+    padding-top: 32px;
+    padding-bottom: 0;
+  }
   .profile {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+  .appointment {
+    font-size: 1.375rem;
+  }
+  .department {
+    font-size: 1.1875rem;
+  }
+  .profile-contact dt,
+  .profile-contact dd,
+  .profile-contact a,
+  .related a {
+    font-size: 1.1875rem;
   }
   .profile-intro,
   .profile-contact,

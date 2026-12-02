@@ -4,8 +4,10 @@ import { href } from "../lib/format";
 interface Props {
   title: string;
   current?: string;
+  showFooterContact?: boolean;
+  mainClass?: string;
 }
-const { title, current } = Astro.props;
+const { title, current, showFooterContact = true, mainClass } = Astro.props;
 const navigation = ["Home", "News", "Professor", "People", "Photos", "Contact"];
 ---
 
@@ -52,15 +54,17 @@ const navigation = ["Home", "News", "Professor", "People", "Photos", "Contact"];
         </nav>
       </details>
     </header>
-    <main id="main" tabindex="-1">
+    <main id="main" class={mainClass} tabindex="-1">
       <slot />
     </main>
     <footer class="shell site-footer">
       <p>Trustworthy AI Lab</p>
-      <div>
-        <a href="mailto:hyjunglove@hanyang.ac.kr">hyjunglove@hanyang.ac.kr</a>
-        <a href="tel:+82314005463">031-400-5463</a>
-      </div>
+      {showFooterContact && (
+        <div>
+          <a href="mailto:hyjunglove@hanyang.ac.kr">hyjunglove@hanyang.ac.kr</a>
+          <a href="tel:+82314005463">031-400-5463</a>
+        </div>
+      )}
     </footer>
   </body>
 </html>
