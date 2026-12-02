@@ -107,6 +107,7 @@ li + li {
 [lang="ko"] {
   font-family: Pretendard, system-ui, sans-serif;
   word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 h1[lang="ko"],
 h2[lang="ko"] {
@@ -636,6 +637,7 @@ main {
   font-weight: 600;
   color: var(--ink);
   white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .year-heading {
   font-family: "Source Serif 4", Georgia, serif;
