@@ -9,9 +9,9 @@ const groups = publications(loadYaml<any>("people").publications);
   <div class="shell">
     <h1>Publications</h1>
     {groups.map((group) => (
-      <section class="section rail">
-        <h2 class="year">{group.year}</h2>
-        <ol class="rail-body bibliography stack">
+      <section class="section" aria-labelledby={`pub-${group.year}`}>
+        <h2 class="year-heading" id={`pub-${group.year}`}>{group.year}</h2>
+        <ol class="bibliography stack">
           {group.papers.map((paper) => (
             <li
               class="record"

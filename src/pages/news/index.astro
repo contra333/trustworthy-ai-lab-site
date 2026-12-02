@@ -52,11 +52,11 @@ const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
       ))}
     </nav>
     {years.map((year) => (
-      <section class="section rail" aria-labelledby={`year-${year}`}>
-        <h2 class="year" id={`year-${year}`}>
+      <section class="section" aria-labelledby={`year-${year}`}>
+        <h2 class="year-heading" id={`year-${year}`}>
           {year}
         </h2>
-        <ul class="rail-body stack">
+        <ul class="news-full-list stack">
           {byYear[year].map((entry) => (
             <li class="record" lang={entry.lang}>
               {entry.text.includes("[paper]") ? (
