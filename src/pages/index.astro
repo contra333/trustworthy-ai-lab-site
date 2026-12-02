@@ -15,20 +15,22 @@ const training = site.join_us.description[2]
 
 <BaseLayout title="Trustworthy AI Lab" current="Home">
   <div class="shell hero">
-    <div>
-      <h1>{site.question}</h1>
+    <h1>{site.question}</h1>
+    <div class="hero-intro">
       {site.introduction.map((text: string) => (
         <p>{text}</p>
       ))}
     </div>
-    <Image
-      src={hero}
-      alt=""
-      width={720}
-      format="webp"
-      loading="eager"
-      fetchpriority="high"
-    />
+    <div class="hero-art">
+      <Image
+        src={hero}
+        alt=""
+        width={720}
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
   </div>
   <section class="shell section rail" aria-labelledby="research">
     <h2 id="research">Research</h2>

@@ -5,11 +5,11 @@ const contact = loadYaml<any>("contact");
 ---
 
 <BaseLayout title="Contact" current="Contact">
-  <div class="shell rail">
+  <div class="shell rail contact-page">
     <h1>Contact</h1>
     <div class="rail-body">
-      <div lang="ko">
-        <p>{contact.paragraphs[0]}</p>
+      <div class="contact-copy" lang="ko">
+        <p class="contact-lead">{contact.paragraphs[0]}</p>
         <p>
           {contact.paragraphs[1]} {contact.paragraphs[2]}
         </p>
@@ -23,8 +23,11 @@ const contact = loadYaml<any>("contact");
         <dd>
           <a href="tel:+82314005463">031-400-5463</a>
         </dd>
+        <dt>Related</dt>
+        <dd>
+          <a href={contact.links[0].url}>moyeonlab.com</a>
+        </dd>
       </dl>
-      <a href={contact.links[0].url}>moyeonlab.com</a>
     </div>
   </div>
 </BaseLayout>

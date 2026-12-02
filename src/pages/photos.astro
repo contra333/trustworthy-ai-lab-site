@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import { loadYaml } from "../lib/data";
 import { photo } from "../lib/photos";
-import { caption, yearOf } from "../lib/format";
+import { caption, splitCaption, yearOf } from "../lib/format";
 const { albums } = loadYaml<any>("photos");
 const years = [
   ...new Set<string>(albums.map((album: any) => yearOf(album.caption))),
@@ -19,33 +19,42 @@ const years = [
       ))}
     </nav>
     {years.map((year) => (
-      <section class="section" aria-labelledby={`year-${year}`}>
-        <h2 id={`year-${year}`}>{year}</h2>
+      <section class="section photos-year" aria-labelledby={`year-${year}`}>
+        <h2 class="photos-year-heading" id={`year-${year}`}>{year}</h2>
         <div class="albums">
           {albums
             .filter((album: any) => yearOf(album.caption) === year)
-            .map((album: any) => (
-              <figure
-                class:list={[
-                  "album",
-                  { "album-multi": album.images.length > 1 },
-                ]}
-              >
-                <div class="album-images">
-                  {album.images.map((path: string) => (
-                    <Image
-                      src={photo(path)}
-                      alt={caption(album.caption)}
-                      lang="ko"
-                      width={Math.min(900, photo(path).width)}
-                      format="webp"
-                      loading="lazy"
-                    />
-                  ))}
-                </div>
-                <figcaption lang="ko">{caption(album.caption)}</figcaption>
-              </figure>
-            ))}
+            .map((album: any) => {
+              const { date, title } = splitCaption(album.caption);
+              return (
+                <figure
+                  class:list={[
+                    "album",
+                    { "album-multi": album.images.length > 1 },
+                    { "album-pair": album.images.length === 2 },
+                  ]}
+                >
+                  <div class="album-images">
+                    {album.images.map((path: string) => (
+                      <div class="album-frame">
+                        <Image
+                          src={photo(path)}
+                          alt={caption(album.caption)}
+                          lang="ko"
+                          width={Math.min(800, photo(path).width)}
+                          format="webp"
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <figcaption class="album-caption">
+                    {date && <span class="album-date">{date}</span>}
+                    <span class="album-title" lang="ko">{title}</span>
+                  </figcaption>
+                </figure>
+              );
+            })}
         </div>
       </section>
     ))}

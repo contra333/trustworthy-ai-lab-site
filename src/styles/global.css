@@ -24,6 +24,9 @@
 }
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 ::selection {
   color: var(--paper);
@@ -157,7 +160,7 @@ h2[lang="ko"] {
 }
 main {
   padding-top: 64px;
-  min-height: 65vh;
+  flex: 1;
 }
 .section {
   margin-block: 96px;
@@ -192,22 +195,44 @@ main {
 }
 .hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 32px;
   align-items: center;
 }
 .hero h1 {
+  grid-column: 1 / -1;
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1.083;
-  max-width: 12ch;
+  max-width: none;
+  text-wrap: initial;
+  margin-bottom: 8px;
 }
-.hero img {
+.hero-intro {
+  grid-column: 1 / span 7;
+  min-width: 0;
+}
+.hero-intro p {
+  font-size: 1.3125rem;
+  line-height: 1.62;
+  max-width: 44ch;
+}
+.hero-intro p + p {
+  font-size: 1.1875rem;
+  color: var(--secondary);
+  margin-top: 20px;
+}
+.hero-art {
+  grid-column: 8 / span 5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+.hero-art img {
   object-fit: contain;
   width: 100%;
+  max-width: 400px;
   height: auto;
-}
-.hero p {
-  max-width: 48ch;
 }
 .application-list {
   list-style: none;
@@ -300,31 +325,84 @@ main {
 .profile {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
+  gap: 32px 40px;
+  align-items: start;
 }
 .profile-intro,
 .profile-contact {
-  grid-column: 1 / span 7;
+  grid-column: 1 / span 6;
+}
+.profile-intro h1 {
+  font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+  margin-bottom: 24px;
 }
 .profile-image {
-  grid-column: 8 / span 5;
+  grid-column: 7 / span 6;
   grid-row: 1 / span 2;
 }
 .profile-image img {
   width: 100%;
-  max-height: 640px;
+  max-height: 680px;
   object-fit: contain;
   object-position: top;
 }
 .appointment {
-  font-size: 1.375rem;
+  font-size: 1.625rem;
+  line-height: 1.35;
+  font-weight: 600;
 }
-.profile-contact dl,
+.department {
+  font-size: 1.375rem;
+  line-height: 1.45;
+  color: var(--secondary);
+  margin-top: 8px;
+}
+.profile-contact dl {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 8px 0 32px;
+  padding-block: 24px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.profile-contact dt,
+.profile-contact dd,
+.profile-contact a {
+  font-size: 1.25rem;
+}
 .contact-dl {
   display: grid;
-  grid-template-columns: 80px minmax(0, 1fr);
-  gap: 8px 24px;
-  margin: 24px 0;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px 28px;
+  margin: 44px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.contact-page h1 {
+  font-size: clamp(2.75rem, 4.5vw, 3.75rem);
+}
+.contact-copy .contact-lead {
+  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 42ch;
+}
+.contact-copy p + p {
+  font-size: clamp(1.1875rem, 1.7vw, 1.375rem);
+  line-height: 1.7;
+  color: var(--secondary);
+  margin-top: 20px;
+  max-width: 48ch;
+}
+.contact-dl dt,
+.contact-dl dd,
+.contact-dl a {
+  font-size: 1.3125rem;
+}
+.contact-dl a {
+  font-weight: 600;
 }
 .profile-contact dd,
 .contact-dl dd {
@@ -333,24 +411,34 @@ main {
 .profile-contact dt,
 .contact-dl dt {
   padding-top: 8px;
+  color: var(--secondary);
 }
 .related {
   display: flex;
-  gap: 24px;
+  gap: 28px;
   flex-wrap: wrap;
+}
+.related a {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.group-title {
+  margin-bottom: 28px;
 }
 .people-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 24px;
+  gap: 40px 24px;
 }
 .person {
   min-width: 0;
+  border-top: 1px solid var(--rule);
+  padding-top: 20px;
 }
-.person img {
-  width: 96px;
-  height: auto;
-  margin-bottom: 24px;
+.person-links a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .person h3 {
   font-family: "Source Serif 4", Georgia, serif;
@@ -381,33 +469,65 @@ main {
   gap: 8px 24px;
   margin-bottom: 48px;
 }
+.photos-year-heading {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
 .albums {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 48px 24px;
-  margin-top: 32px;
+  gap: 44px 24px;
   align-items: start;
 }
 .album-multi {
   grid-column: 1 / -1;
+}
+.album-pair {
+  grid-column: span 2;
 }
 .album-images {
   display: grid;
   gap: 24px;
 }
 .album-multi .album-images {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
 }
-.album-images img {
-  width: 100%;
-  height: auto;
+.album-pair .album-images {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-figcaption {
+.album-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--paper);
+}
+.album-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.album-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+.album-date {
+  font-family: "IBM Plex Mono", monospace;
   font-size: 0.875rem;
-  line-height: 1.5;
-  margin-top: 8px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
   color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+.album-title {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
   white-space: pre-line;
 }
 .bibliography {
@@ -442,8 +562,16 @@ figcaption {
     gap: 16px;
   }
   .people-grid,
-  .albums {
+  .albums,
+  .album-multi .album-images {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .album-pair {
+    grid-column: 1 / -1;
+  }
+  .hero h1 {
+    white-space: normal;
+    text-wrap: balance;
   }
   .rail,
   .profile,
@@ -504,14 +632,29 @@ figcaption {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .hero h1,
+  .hero-intro,
+  .hero-art {
+    grid-column: 1;
+  }
   .hero h1 {
     font-size: 2.5rem;
     line-height: 1.15;
-    max-width: 13ch;
+    white-space: normal;
+    text-wrap: balance;
+    margin-bottom: 0;
   }
-  .hero img {
-    max-width: 480px;
-    justify-self: center;
+  .hero-intro p {
+    font-size: 1.125rem;
+  }
+  .hero-intro p + p {
+    font-size: 1.0625rem;
+  }
+  .hero-art {
+    justify-content: center;
+  }
+  .hero-art img {
+    max-width: 340px;
   }
   h1 {
     font-size: 2.25rem;
@@ -575,8 +718,12 @@ figcaption {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .album-multi .album-images {
+  .album-multi .album-images,
+  .album-pair .album-images {
     grid-template-columns: 1fr;
+  }
+  .album-pair {
+    grid-column: 1;
   }
   .site-footer {
     flex-direction: column;

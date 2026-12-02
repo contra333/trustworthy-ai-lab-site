@@ -14,6 +14,12 @@ export const caption = (text: string) =>
     /\[(\d{4})\.(\d{1,2})\]/,
     (_, year, month) => `[${year}.${month.padStart(2, "0")}]`,
   );
+export function splitCaption(text: string) {
+  const normalized = caption(text).trim();
+  const match = normalized.match(/^\[([^\]]+)\]\s*(.*)$/s);
+  if (!match) return { date: "", title: normalized };
+  return { date: match[1], title: match[2].trim() };
+}
 export const yearOf = (text: string) => text.match(/\[(\d{4})\./)?.[1] || "";
 export const expandedNews = (items: string[]) =>
   items.flatMap((item) => item.split(/\n\s*(?=\[Conference\])/)).map(clean);

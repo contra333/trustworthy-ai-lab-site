@@ -16,13 +16,13 @@ const [appointment, department] = professor.appointment
     <div class="profile-intro">
       <h1>{professor.name}</h1>
       <p class="appointment">{appointment}</p>
-      <p>{department}</p>
+      <p class="department">{department}</p>
     </div>
     <div class="profile-image">
       <Image
         src={photo(professor.portrait)}
         alt={professor.name}
-        width={560}
+        width={760}
         format="webp"
         loading="eager"
       />

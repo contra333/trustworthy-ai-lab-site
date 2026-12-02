@@ -85,8 +85,8 @@ try:
             assert page.locator('figure.album-multi').count() == 15
             assert page.locator('figcaption').count() == 40
             for actual, album in zip(page.locator('figcaption').all_text_contents(), data['photos']['albums']):
-                expected = re.sub(r'\[(\d{4})\.(\d{1,2})\]', lambda m: f'[{m[1]}.{int(m[2]):02}]', album['caption'])
-                assert normal(actual) == normal(expected)
+                expected = re.sub(r'\[(\d{4})\.(\d{1,2})\]', lambda m: f'{m[1]}.{int(m[2]):02} ', album['caption'])
+                assert normal(actual) == normal(expected), (actual, expected)
             page.goto(f'{origin}{BASE}/publications/')
             assert page.locator('.bibliography li').count() == 11
             assert all(text.strip() for text in page.locator('.bibliography p').all_text_contents())

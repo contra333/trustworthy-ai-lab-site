@@ -1,8 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
 import { loadYaml } from "../lib/data";
-import { photo } from "../lib/photos";
 import { name } from "../lib/format";
 const { groups } = loadYaml<any>("people");
 ---
@@ -12,7 +10,7 @@ const { groups } = loadYaml<any>("people");
     <h1>People</h1>
     {groups.map((group: any) => (
       <section class="section">
-        <h2 style="margin-bottom:32px">{group.title}</h2>
+        <h2 class="group-title">{group.title}</h2>
         {group.title === "Alumni" ? (
           <ul class="alumni">
             {group.members.map((member: string) => (
@@ -23,14 +21,6 @@ const { groups } = loadYaml<any>("people");
           <div class="people-grid">
             {group.members.map((member: any) => (
               <article class="person">
-                {member.photo && (
-                  <Image
-                    src={photo(member.photo)}
-                    alt={name(member.name)}
-                    width={192}
-                    format="webp"
-                  />
-                )}
                 <h3>{name(member.name)}</h3>
                 {member.details
                   .filter(
@@ -40,20 +30,25 @@ const { groups } = loadYaml<any>("people");
                   .map((text: string) => (
                     <p>{text}</p>
                   ))}
-                <div class="person-links">
-                  {member.details
-                    .filter((text: string) => text.includes("@"))
-                    .map((email: string) => (
-                      <a href={`mailto:${email.trim()}`}>{email.trim()}</a>
-                    ))}
-                  {(member.links || [])
-                    .filter((link: any) =>
-                      link.url.startsWith("https://github.com"),
-                    )
-                    .map((link: any) => (
-                      <a href={link.url}>GitHub</a>
-                    ))}
-                </div>
+                {(member.details.some((text: string) => text.includes("@")) ||
+                  (member.links || []).some((link: any) =>
+                    link.url.startsWith("https://github.com"),
+                  )) && (
+                  <div class="person-links">
+                    {member.details
+                      .filter((text: string) => text.includes("@"))
+                      .map((email: string) => (
+                        <a href={`mailto:${email.trim()}`}>{email.trim()}</a>
+                      ))}
+                    {(member.links || [])
+                      .filter((link: any) =>
+                        link.url.startsWith("https://github.com"),
+                      )
+                      .map((link: any) => (
+                        <a href={link.url}>GitHub</a>
+                      ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>
