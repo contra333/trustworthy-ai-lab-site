@@ -1,0 +1,117 @@
+title: People
+professor:
+  title: Professor
+  name: Hye-Young Jung
+  appointment: "\U0001D608\U0001D634\U0001D634\U0001D630\U0001D624\U0001D62A\U0001D622\U0001D635\U0001D626 \U0001D617\U0001D633\U0001D630\
+    \U0001D627\U0001D626\U0001D634\U0001D634\U0001D630\U0001D633 \n\U0001D60B\U0001D626\U0001D631\U0001D622\U0001D633\U0001D635\U0001D62E\
+    \U0001D626\U0001D62F\U0001D635 \U0001D630\U0001D627 \U0001D614\U0001D622\U0001D635\U0001D629\U0001D626\U0001D62E\U0001D622\U0001D635\
+    \U0001D62A\U0001D624\U0001D622\U0001D62D \U0001D60B\U0001D622\U0001D635\U0001D622 \U0001D61A\U0001D624\U0001D62A\U0001D626\U0001D62F\
+    \U0001D624\U0001D626 "
+  contact: "                             ✉️ Email                                                      ☎️ Office  \n               hyjunglove@hanyang.ac.kr\
+    \                                     031-400-5463                   "
+  portrait: raw_backup/images/92e92f769a6dd4b349e917cb3719ef1dd8f66ef768777db67155f1813f3aa673.jpeg
+  links:
+  - label: Publications
+    url: https://sites.google.com/view/hye-young-jung/publications
+  - label: 모두의 문제 연구소
+    url: https://moyeonlab.com/people/
+  - label: hyjunglove@hanyang.ac.kr
+    url: mailto:hyjunglove@hanyang.ac.kr
+groups:
+- title: M.S. Students
+  members:
+  - name: Gunhak, Jin
+    details:
+    - wlsrnsgkr@hanyang.ac.kr
+    - 'GitHub : https://github.com/contra333'
+    - 'Topic : Generative Models, XAI'
+    - M.S. Mathematical Data Science
+    photo: raw_backup/images/728511b8e53864b02b5ddd396ac74d7442bdc5f61340e6e3791ab060953eed45.jpeg
+    links:
+    - label: wlsrnsgkr@hanyang.ac.kr
+      url: mailto:wlsrnsgkr@hanyang.ac.kr
+    - label: https://github.com/contra333
+      url: https://github.com/contra333
+  - name: Jinhyeok, Kim
+    details:
+    - jharmyend929@hanyang.ac.kr 
+    - 'GitHub : 🔗'
+    - 'Topic : Generative Models, LLM'
+    - M.AI. Applied Artificial Intelligence 
+    photo: raw_backup/images/1824769d85161ee554193e0847c6cf11e1694d3019c7d9520bbcbc3df9730a9f.jpeg
+    links:
+    - label: 🔗
+      url: https://github.com/jhara929/
+  - name: Donghyeon, Kim
+    details:
+    - tails2002@hanyang.ac.kr
+    - 'GitHub : 🔗 '
+    - 'Topic : Generative Models, XAI'
+    - B.S./M.S.Student(Combined Degree Program)
+    photo: raw_backup/images/a60b28a74f0c59dafbe5eb1a4d39dc585e7b532fb6041dbbac15522a95b8291c.jpeg
+    links:
+    - label: tails2002@hanyang.ac.kr
+      url: mailto:tails2002@hanyang.ac.kr
+    - label: 🔗
+      url: https://github.com/Gging-Ggang
+- title: Undergraduate
+  members:
+  - name: Dongwook, Na
+    details:
+    - 'Topic : Uncertainty in AI'
+  - name: Woojin, Jo
+    details:
+    - 'Topic : Uncertainty in AI'
+  - name: youngjune,Kim
+    details:
+    - 'Topic : Uncertainty in AI'
+  - name: jaewan, Lee
+    details:
+    - 'Topic : LLM Safety and Security '
+- title: Alumni
+  members:
+  - Hee-Jun, Min (M.S, February 2023) - 
+  - Jae-won, Shim (M.S, February 2023) - CMES Robotics
+  - Chang-Hee, Park (M.S, February 2023) - Studying abroad
+  - Hye-Ju, Han (M.S, February 2023) - INF Consulting
+  - Young-In, Yoon (M.S, February 2024) - Secucen (Finance consultant)
+  - Sung-Ah, Kim (M.S, February 2025) - AI developer
+  - Yeon-Soo, Kim(M.S, August 2024) -
+  - Jun-Seong, Yang (M.S, August 2026) - CMES Robotics
+publications:
+-           ·2024
+- '[9] 딥러닝 기반 시계열 분석 모델의 불확실성 정량화 비교 연구  
+
+  윤영인,  정혜영 (2024). Journal of the Korean Data Analysis Society, 33(1), 23-28.'
+- '[10] 금융에서의 시계열 이미지화 인코딩에 따른 불확실성 정량화
+
+  윤영인, 양준성, 정혜영 (2024). 한국지능시스템학회 논문지, 34(1), 8-14. '
+- '[11] Fuzzy α-Cut Lasso for Handling Diverse Data Types in LR-Fuzzy Outcomes
+
+  Kim, H. S., Jung, H. Y. (2024). International Journal of Fuzzy Systems (SCIE)'
+-          ·2023
+- '[5] Deep SHAP을 통한 shapley value의 노이즈 강건성 분석
+
+  한혜주, 심재원, 김연수, 정혜영 (2023). 한국지능시스템학회 논문지, 33(1), 23-28. '
+- '[6] A study of Least Absolute Deviation Fuzzy Transform
+
+  Min, H. J., Jung, H. Y. (2023). International Journal of Fuzzy Systems (SCIE)'
+- '[7] 자율운항을 위한 U-net기반의 deblurring 안정성 연구
+
+  박창희,  정혜영 (2023). 한국지능시스템학회 논문지, 33(5), 406-413. '
+- '[8] 다중 분류에서의 불확실성 정량화에 대한 연구
+
+  김성아,  정혜영 (2023). 한국지능시스템학회 논문지, 33(6), 520-525. '
+-           ·2022
+- '[2] Fuzzy Transform and Least-Squares Fuzzy Transform: Comparison and Application
+
+  Min, H. J., Shim, J. W., Han, H. J., Park, C. H., & Jung, H. Y. (2022). International Journal of Fuzzy Systems, 1-13. (SCIE)'
+- '[3] 최소 절대 편차 근사를 이용한 퍼지 변환
+
+  한혜주, 민희준 , 심재원 ,  정혜영  (2022). 한국지능시스템학회 논문지, 32(2), 166-171. '
+- '[4] 이변수 함수에 대한 최소 절대 편차 퍼지 변환
+
+  민희준, 김성아, 정혜영 (2022). 한국지능시스템학회 논문지, 32(6), 530-535. '
+-           ·2021
+-             [1] 이상치에 따른 불확실성에 관한 연구
+-                심재원, 남정찬, 민희준, 김가연, 이효진, 정혜영 (2021). 한국지능시스템학회 논문지, 31(4), 265-272.
