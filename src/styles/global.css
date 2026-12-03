@@ -226,6 +226,13 @@ main {
 .record h3 {
   margin-bottom: 8px;
 }
+.home-main .record {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.home-main .rail-body.stack:not(.news-list) {
+  gap: 32px;
+}
 .home-main {
   padding-top: 32px;
 }
