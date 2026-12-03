@@ -124,16 +124,25 @@ h2[lang="ko"] {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 24px;
-  padding-block: 30px;
+  gap: 16px 32px;
+  padding-block: 34px;
 }
 .brand {
-  font-size: 1.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 2.5rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   text-decoration: none;
   white-space: nowrap;
+}
+.brand-logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .desktop-nav {
   display: flex;
@@ -141,7 +150,7 @@ h2[lang="ko"] {
   gap: 8px 36px;
 }
 .desktop-nav a {
-  font-size: 1.4375rem;
+  font-size: 1.625rem;
   font-weight: 600;
   color: var(--ink);
   text-decoration: none;
@@ -217,50 +226,64 @@ main {
 .record h3 {
   margin-bottom: 8px;
 }
+.home-main {
+  padding-top: 32px;
+}
+.home-main .section:first-of-type {
+  margin-top: 56px;
+}
 .hero {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 32px;
-  row-gap: 28px;
+  column-gap: 44px;
+  row-gap: 24px;
   align-items: center;
-}
-.hero h1 {
-  grid-column: 1 / -1;
-  font-size: clamp(2.5rem, 6.1vw, 6.125rem);
-  line-height: 1.08;
-  max-width: none;
-  text-wrap: initial;
-  margin-bottom: 4px;
 }
 .hero-intro {
   grid-column: 1 / span 7;
   min-width: 0;
 }
+.hero h1 {
+  font-size: clamp(2rem, 2.9vw, 3rem);
+  line-height: 1.16;
+  max-width: none;
+  text-wrap: balance;
+  margin-bottom: 22px;
+}
 .hero-intro p {
-  font-size: 1.5625rem;
-  line-height: 1.58;
+  font-size: 1.375rem;
+  line-height: 1.56;
   max-width: none;
 }
 .hero-intro p + p {
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   color: var(--secondary);
-  margin-top: 22px;
+  margin-top: 18px;
 }
 .hero-art {
   grid-column: 8 / span 5;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
 }
 .hero-art img {
   object-fit: contain;
   width: 100%;
-  max-width: 620px;
+  max-width: 600px;
   height: auto;
 }
 .application-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
   list-style: none;
   padding: 0;
+}
+.application-list li {
+  margin-top: 0;
+  font-size: 1.3125rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 .news-list {
   list-style: none;
@@ -728,15 +751,36 @@ main {
 .page-title {
   margin-bottom: 48px;
 }
-@media (max-width: 1200px) {
+@media (max-width: 1440px) {
   .brand {
-    font-size: 1.5rem;
+    font-size: 2.125rem;
+    gap: 14px;
+  }
+  .brand-logo {
+    width: 64px;
+    height: 64px;
   }
   .desktop-nav {
-    gap: 22px;
+    gap: 8px 28px;
   }
   .desktop-nav a {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
+  }
+}
+@media (max-width: 1200px) {
+  .brand {
+    font-size: 1.625rem;
+    gap: 12px;
+  }
+  .brand-logo {
+    width: 50px;
+    height: 50px;
+  }
+  .desktop-nav {
+    gap: 8px 20px;
+  }
+  .desktop-nav a {
+    font-size: 1.1875rem;
   }
   .albums {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -750,10 +794,15 @@ main {
     margin-block: 64px;
   }
   .brand {
-    font-size: 1.25rem;
+    font-size: 1.3125rem;
+    gap: 10px;
+  }
+  .brand-logo {
+    width: 40px;
+    height: 40px;
   }
   .desktop-nav {
-    gap: 14px;
+    gap: 8px 14px;
   }
   .desktop-nav a {
     font-size: 1.0625rem;
@@ -790,12 +839,17 @@ main {
     width: calc(100% - 40px);
   }
   .site-header {
-    align-items: start;
+    align-items: center;
     padding-block: 16px;
   }
   .brand {
-    font-size: 1.125rem;
+    font-size: 1.1875rem;
+    gap: 10px;
     white-space: nowrap;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
   }
   .desktop-nav {
     display: none;
@@ -838,11 +892,11 @@ main {
     grid-column: 1;
   }
   .hero h1 {
-    font-size: 2.5rem;
-    line-height: 1.15;
+    font-size: 2rem;
+    line-height: 1.18;
     white-space: normal;
     text-wrap: balance;
-    margin-bottom: 0;
+    margin-bottom: 16px;
   }
   .hero-intro p {
     font-size: 1.125rem;
@@ -999,6 +1053,11 @@ main {
   }
   .brand {
     font-size: 1rem;
+    gap: 8px;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
   }
   .mobile-menu nav {
     left: 16px;

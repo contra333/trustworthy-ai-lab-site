@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import "../styles/global.css";
+import labLogo from "../assets/lab-logo.png";
 import { href } from "../lib/format";
 interface Props {
   title: string;
@@ -28,7 +30,15 @@ const navigation = ["Home", "News", "Professor", "People", "Photos", "Contact"];
     </a>
     <header class="shell site-header">
       <a class="brand" href={href()}>
-        Trustworthy AI Lab
+        <Image
+          src={labLogo}
+          alt=""
+          width={168}
+          format="webp"
+          loading="eager"
+          class="brand-logo"
+        />
+        <span>Trustworthy AI Lab</span>
       </a>
       <nav class="desktop-nav" aria-label="Main navigation">
         {navigation.map((label) => (

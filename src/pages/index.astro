@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import hero from "../assets/hero-topo.png";
+import heroMesh from "../assets/hero-mesh.svg";
 import { loadYaml } from "../lib/data";
 import { clean } from "../lib/format";
 const site = loadYaml<any>("site"),
@@ -13,20 +12,20 @@ const training = site.join_us.description[2]
   .map((step: string) => step.trim());
 ---
 
-<BaseLayout title="Trustworthy AI Lab" current="Home">
+<BaseLayout title="Trustworthy AI Lab" current="Home" mainClass="home-main">
   <div class="shell hero">
-    <h1>{site.question}</h1>
     <div class="hero-intro">
+      <h1>{site.question}</h1>
       {site.introduction.map((text: string) => (
         <p>{text}</p>
       ))}
     </div>
     <div class="hero-art">
-      <Image
-        src={hero}
+      <img
+        src={heroMesh.src}
         alt=""
-        width={960}
-        format="webp"
+        width={heroMesh.width}
+        height={heroMesh.height}
         loading="eager"
         fetchpriority="high"
       />
@@ -46,9 +45,9 @@ const training = site.join_us.description[2]
   <section class="shell section rail" aria-labelledby="applications">
     <h2 id="applications">{research.applications.title}</h2>
     <div class="rail-body">
-      <ul class="stack application-list" role="list">
+      <ul class="application-list" role="list">
         {research.applications.areas.split(" · ").map((area: string) => (
-          <li class="record">{area}</li>
+          <li>{area}</li>
         ))}
       </ul>
       <p style="margin-top:24px">{research.applications.description}</p>

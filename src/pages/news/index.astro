@@ -15,6 +15,11 @@ type NewsEntry = {
   lang: "en" | "ko";
 };
 
+const inferRecentTag = (body: string) => {
+  if (/presented\b/i.test(body)) return "[Conference]";
+  return "[Paper]";
+};
+
 const parseEntry = (rawText: string, order: number, lang: "en" | "ko") => {
   const text = clean(rawText);
   const koMatch = text.match(/^(\[[^\]]+\])\s+(\d{4}\.\d{2})\s+(.*)$/s);
@@ -26,12 +31,20 @@ const parseEntry = (rawText: string, order: number, lang: "en" | "ko") => {
       entry: { tag, date, body, month: Number(month), order, lang },
     };
   }
-  const enMatch = text.match(/^(\[(\d{4})\.(\d{2})\])\s+(.*)$/s);
+  const enMatch = text.match(/^\[(\d{4})\.(\d{2})\]\s+(.*)$/s);
   if (enMatch) {
-    const [, date, year, month, body] = enMatch;
+    const [, year, month, body] = enMatch;
+    const date = `${year}.${month}`;
     return {
       year,
-      entry: { tag: "", date, body, month: Number(month), order, lang },
+      entry: {
+        tag: inferRecentTag(body),
+        date,
+        body,
+        month: Number(month),
+        order,
+        lang,
+      },
     };
   }
   const fallbackYear = text.match(/(\d{4})/)?.[1] || "2026";
