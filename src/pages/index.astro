@@ -108,19 +108,22 @@ const training = site.join_us.description[2]
   </section>
   <section class="dark-section" aria-labelledby="join">
     <div class="shell rail join-layout">
-      <h2 id="join">{site.join_us.title}</h2>
+      <div class="join-rail">
+        <h2 id="join">{site.join_us.title}</h2>
+        <div class="join-emblem">
+          <img
+            src={hanyangEmblem.src}
+            alt="Hanyang University"
+            width={hanyangEmblem.width}
+            height={hanyangEmblem.height}
+            loading="lazy"
+          />
+        </div>
+      </div>
       <div class="rail-body">
-        {site.join_us.description.slice(0, 2).map((text: string) =>
-          text.includes("original research. ") ? (
-            <p>
-              {text.split("original research. ")[0]}original research.
-              <br />
-              {text.split("original research. ")[1]}
-            </p>
-          ) : (
-            <p>{text}</p>
-          ),
-        )}
+        {site.join_us.description.slice(0, 2).map((text: string) => (
+          <p>{text}</p>
+        ))}
         <h3>Research Training</h3>
         <ol class="training">
           {training.map((step: string) => (
@@ -136,15 +139,6 @@ const training = site.join_us.description[2]
             <li>{track}</li>
           ))}
         </ul>
-      </div>
-      <div class="join-emblem">
-        <img
-          src={hanyangEmblem.src}
-          alt="Hanyang University"
-          width={hanyangEmblem.width}
-          height={hanyangEmblem.height}
-          loading="lazy"
-        />
       </div>
     </div>
   </section>
