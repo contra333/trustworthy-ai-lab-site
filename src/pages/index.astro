@@ -1,8 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import CelebrateMark from "../components/CelebrateMark.astro";
 import heroMesh from "../assets/hero-mesh.svg";
 import { loadYaml } from "../lib/data";
-import { clean } from "../lib/format";
+import { clean, highlightNews } from "../lib/format";
 const site = loadYaml<any>("site"),
   research = loadYaml<any>("research"),
   news = loadYaml<any>("news");
@@ -69,24 +70,34 @@ const training = site.join_us.description[2]
     <ul class="rail-body news-list stack">
       {news.recent.items.map((text: string) => {
         const match = clean(text).match(/^\[([^\]]+)\]\s*(.*)$/s)!;
+        const body = match[2];
+        const isConf = /presented\b/i.test(body);
+        const tag = isConf ? "[Conference]" : "[Paper]";
+        const renderText = (segment: string) =>
+          highlightNews(segment).map((part) =>
+            part.strong ? <strong>{part.text}</strong> : part.text,
+          );
         return (
           <li class="news-row">
             <span class="date">{match[1]}</span>
-            <p>
-              {match[2].includes("[paper]") ? (
+            <span class="news-row-tag">{tag}</span>
+            <p class="news-row-body">
+              {body.includes("[paper]") ? (
                 <>
-                  {match[2].split("[paper]")[0]}
+                  {renderText(body.split("[paper]")[0])}
                   <a href={news.recent.links[0].url}>[paper]</a>
-                  {match[2].split("[paper]")[1]}
+                  {renderText(body.split("[paper]")[1])}
+                  <CelebrateMark />
                 </>
-              ) : match[2].includes("(SSCI). ") ? (
+              ) : body.includes("(SSCI). ") ? (
                 <>
-                  {match[2].split("(SSCI). ")[0]}(SSCI).
+                  {renderText(`${body.split("(SSCI). ")[0]}(SSCI).`)}
                   <br />
-                  {match[2].split("(SSCI). ")[1]}
+                  {renderText(body.split("(SSCI). ")[1])}
+                  <CelebrateMark />
                 </>
               ) : (
-                match[2]
+                renderText(body)
               )}
             </p>
           </li>

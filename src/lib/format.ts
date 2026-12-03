@@ -23,6 +23,25 @@ export function splitCaption(text: string) {
 export const yearOf = (text: string) => text.match(/\[(\d{4})\./)?.[1] || "";
 export const expandedNews = (items: string[]) =>
   items.flatMap((item) => item.split(/\n\s*(?=\[Conference\])/)).map(clean);
+
+const NEWS_HIGHLIGHT_RE =
+  /(AACL-IJCNLP 2026 Main Conference|AACL-IJCNLP 2026|oral and poster sessions|first paper was accepted|Applied Economics Letters \(SSCI\)|International Journal of Fuzzy System|Best Presentation award|Sogang University|CMES AI-Robotics|CMES Robotics|EY 한영 컨설팅|INF 컨설팅그룹|Finance & Future \(FNF\) 컨설팅|시큐센 금융 리스크 컨설턴트|\(주\)미르테크|정규직으로 취업|취업연계 6개월 인턴|한국 통계학회\(KSS\)|한국 인공지능학회\(KAIA\)|한국 지능시스템학회\(KIIS\)|한국 자료분석학회\(JKDAS\)|한국 자료분석학회|석사 학위 우수 논문상|우수 논문상|우수논문상|포스터 장려상|장려상|석사과정생연구장려금|AI의 신뢰성 및 안정성 1차 워크샵|기획세션 강연|박사과정으로 전환|신입생 \d+명이 입학|ISIS2022|ISIS2021|IFUZZY2022|IFUZZY2021|accept|게재)/g;
+
+export function highlightNews(text: string) {
+  const parts: { text: string; strong: boolean }[] = [];
+  let last = 0;
+  for (const match of text.matchAll(NEWS_HIGHLIGHT_RE)) {
+    const idx = match.index ?? 0;
+    if (idx > last) parts.push({ text: text.slice(last, idx), strong: false });
+    parts.push({ text: match[0], strong: true });
+    last = idx + match[0].length;
+  }
+  if (last < text.length) parts.push({ text: text.slice(last), strong: false });
+  return parts;
+}
+
+export const isCelebrationTag = (tag: string) =>
+  ["[Paper]", "[Employment]", "[Award]", "[Welcome]"].includes(tag);
 export function publications(items: string[]) {
   const groups: {
     year: string;

@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CelebrateMark from "../../components/CelebrateMark.astro";
 import { loadYaml } from "../../lib/data";
-import { clean, expandedNews } from "../../lib/format";
+import {
+  clean,
+  expandedNews,
+  highlightNews,
+  isCelebrationTag,
+} from "../../lib/format";
 
 const news = loadYaml<any>("news");
 const paperUrl = news.recent.links[0].url;
@@ -103,13 +109,20 @@ const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
               <span class="news-body">
                 {entry.body.includes("[paper]") ? (
                   <>
-                    {entry.body.split("[paper]")[0]}
+                    {highlightNews(entry.body.split("[paper]")[0]).map((part) =>
+                      part.strong ? <strong>{part.text}</strong> : part.text,
+                    )}
                     <a href={paperUrl}>[paper]</a>
-                    {entry.body.split("[paper]")[1]}
+                    {highlightNews(entry.body.split("[paper]")[1]).map((part) =>
+                      part.strong ? <strong>{part.text}</strong> : part.text,
+                    )}
                   </>
                 ) : (
-                  entry.body
+                  highlightNews(entry.body).map((part) =>
+                    part.strong ? <strong>{part.text}</strong> : part.text,
+                  )
                 )}
+                {isCelebrationTag(entry.tag) && <CelebrateMark />}
               </span>
             </li>
           ))}

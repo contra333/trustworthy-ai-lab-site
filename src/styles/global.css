@@ -291,22 +291,48 @@ main {
 }
 .news-row {
   display: grid;
-  grid-template-columns: 92px minmax(0, 1fr);
-  gap: 20px;
-  border-bottom: 1px solid var(--rule);
-  padding-bottom: 24px;
+  grid-template-columns: 88px 136px minmax(0, 1fr);
+  gap: 6px 20px;
+  align-items: baseline;
+  padding-bottom: 12px;
+}
+.news-row-tag {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--teal);
+  white-space: nowrap;
+}
+.news-row-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.news-row-body strong,
+.news-body strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.news-celebrate {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: -0.2em;
+  margin-left: 6px;
+  flex-shrink: 0;
 }
 .date,
 .year,
 .index {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.54;
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
 }
 .date {
-  padding-top: 6px;
+  padding-top: 0;
+  white-space: nowrap;
 }
 .dark-section {
   background: var(--ink);
@@ -938,8 +964,12 @@ main {
     grid-column: 1;
   }
   .news-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .news-row-body {
+    flex-basis: 100%;
   }
   .news-item {
     display: flex;
