@@ -7,44 +7,68 @@ const news = loadYaml<any>("news");
 const paperUrl = news.recent.links[0].url;
 
 type NewsEntry = {
-  text: string;
+  tag: string;
+  date: string;
+  body: string;
   month: number;
   order: number;
   lang: "en" | "ko";
 };
 
+const parseEntry = (rawText: string, order: number, lang: "en" | "ko") => {
+  const text = clean(rawText);
+  const koMatch = text.match(/^(\[[^\]]+\])\s+(\d{4}\.\d{2})\s+(.*)$/s);
+  if (koMatch) {
+    const [, tag, date, body] = koMatch;
+    const [year, month] = date.split(".");
+    return {
+      year,
+      entry: { tag, date, body, month: Number(month), order, lang },
+    };
+  }
+  const enMatch = text.match(/^(\[(\d{4})\.(\d{2})\])\s+(.*)$/s);
+  if (enMatch) {
+    const [, date, year, month, body] = enMatch;
+    return {
+      year,
+      entry: { tag: "", date, body, month: Number(month), order, lang },
+    };
+  }
+  const fallbackYear = text.match(/(\d{4})/)?.[1] || "2026";
+  return {
+    year: fallbackYear,
+    entry: { tag: "", date: "", body: text, month: 0, order, lang },
+  };
+};
+
 const byYear: Record<string, NewsEntry[]> = {};
-const addEntry = (year: string, month: number, text: string, order: number, lang: "en" | "ko") => {
-  (byYear[year] ||= []).push({ text, month, order, lang });
+const addEntry = (year: string, entry: NewsEntry) => {
+  (byYear[year] ||= []).push(entry);
 };
 
 let seq = 0;
 for (const raw of news.recent.items as string[]) {
-  const text = clean(raw);
-  const m = text.match(/^\[(\d{4})\.(\d{2})\]/);
-  if (m) addEntry(m[1], Number(m[2]), text, seq++, "en");
+  const { year, entry } = parseEntry(raw, seq++, "en");
+  addEntry(year, entry);
 }
-for (const text of expandedNews(news.expanded.items as string[])) {
-  const m = text.match(/(\d{4})\.(\d{2})/);
-  if (m) addEntry(m[1], Number(m[2]), text, seq++, "ko");
+for (const raw of expandedNews(news.expanded.items as string[])) {
+  const { year, entry } = parseEntry(raw, seq++, "ko");
+  addEntry(year, entry);
 }
 for (const year of Object.keys(byYear)) {
   byYear[year].sort((a, b) => b.month - a.month || a.order - b.order);
 }
-for (const [year, items] of Object.entries(news.archive as Record<string, string[]>)) {
-  byYear[year] = items.map((raw, i) => ({
-    text: clean(raw),
-    month: 0,
-    order: i,
-    lang: "ko" as const,
-  }));
+for (const [year, items] of Object.entries(
+  news.archive as Record<string, string[]>,
+)) {
+  byYear[year] = items.map((raw, i) => parseEntry(raw, i, "ko").entry);
 }
 
 const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
 ---
 
 <BaseLayout title="News" current="News">
-  <div class="shell">
+  <div class="shell news-page">
     <h1>News</h1>
     <nav class="jump-links" aria-label="News years">
       {years.map((year) => (
@@ -52,22 +76,28 @@ const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
       ))}
     </nav>
     {years.map((year) => (
-      <section class="section" aria-labelledby={`year-${year}`}>
+      <section class="section news-year" aria-labelledby={`year-${year}`}>
         <h2 class="year-heading" id={`year-${year}`}>
           {year}
         </h2>
-        <ul class="news-full-list stack">
+        <ul class="news-full-list">
           {byYear[year].map((entry) => (
-            <li class="record" lang={entry.lang}>
-              {entry.text.includes("[paper]") ? (
-                <>
-                  {entry.text.split("[paper]")[0]}
-                  <a href={paperUrl}>[paper]</a>
-                  {entry.text.split("[paper]")[1]}
-                </>
-              ) : (
-                entry.text
-              )}
+            <li class="news-item" lang={entry.lang}>
+              {entry.tag && <span class="news-tag">{entry.tag}</span>}
+              {entry.tag && " "}
+              {entry.date && <span class="news-date">{entry.date}</span>}
+              {entry.date && " "}
+              <span class="news-body">
+                {entry.body.includes("[paper]") ? (
+                  <>
+                    {entry.body.split("[paper]")[0]}
+                    <a href={paperUrl}>[paper]</a>
+                    {entry.body.split("[paper]")[1]}
+                  </>
+                ) : (
+                  entry.body
+                )}
+              </span>
             </li>
           ))}
         </ul>
