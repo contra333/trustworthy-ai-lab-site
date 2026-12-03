@@ -592,36 +592,47 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
-  height: 14px;
-  margin-top: 14px;
+  gap: 0;
+  height: 32px;
+  margin-top: 5px;
 }
 .carousel-dots-spacer {
-  height: 14px;
-  margin-top: 14px;
+  height: 32px;
+  margin-top: 5px;
 }
 .carousel-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.carousel-dot::before {
+  content: "";
   width: 12px;
   height: 12px;
   border-radius: 50%;
   border: 1.5px solid var(--secondary);
   background: var(--paper);
-  padding: 0;
-  cursor: pointer;
 }
-.carousel-dot[aria-pressed="true"] {
+.carousel-dot[aria-pressed="true"]::before {
   background: var(--teal);
   border: 0;
 }
 .carousel-dot:focus-visible {
   outline: 2px solid var(--teal);
-  outline-offset: 3px;
+  outline-offset: 0;
 }
 .album-caption {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 14px;
+  margin-top: 5px;
 }
 .album-date {
   font-family: "IBM Plex Mono", monospace;
