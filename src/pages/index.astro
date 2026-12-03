@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CelebrateMark from "../components/CelebrateMark.astro";
-import heroMesh from "../assets/hero-mesh.svg";
+import heroMesh from "../assets/hero-mesh.png";
+import hanyangEmblem from "../assets/hanyang-emblem-dark.svg";
 import { loadYaml } from "../lib/data";
 import { clean, highlightNews } from "../lib/format";
 const site = loadYaml<any>("site"),
@@ -106,7 +107,7 @@ const training = site.join_us.description[2]
     </ul>
   </section>
   <section class="dark-section" aria-labelledby="join">
-    <div class="shell rail">
+    <div class="shell rail join-layout">
       <h2 id="join">{site.join_us.title}</h2>
       <div class="rail-body">
         {site.join_us.description.slice(0, 2).map((text: string) =>
@@ -135,6 +136,15 @@ const training = site.join_us.description[2]
             <li>{track}</li>
           ))}
         </ul>
+      </div>
+      <div class="join-emblem">
+        <img
+          src={hanyangEmblem.src}
+          alt="Hanyang University"
+          width={hanyangEmblem.width}
+          height={hanyangEmblem.height}
+          loading="lazy"
+        />
       </div>
     </div>
   </section>

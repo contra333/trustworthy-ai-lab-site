@@ -88,12 +88,16 @@ const years = Object.keys(byYear).sort((a, b) => Number(b) - Number(a));
 
 <BaseLayout title="News" current="News">
   <div class="shell news-page">
-    <h1>News</h1>
-    <nav class="jump-links" aria-label="News years">
-      {years.map((year) => (
-        <a href={`#year-${year}`}>{year}</a>
-      ))}
-    </nav>
+    <header class="news-header">
+      <h1>News</h1>
+      <nav class="jump-links" aria-label="News years">
+        {years.map((year, idx) => (
+          <a href={`#year-${year}`} class={idx === 0 ? "is-current" : undefined}>
+            {year}
+          </a>
+        ))}
+      </nav>
+    </header>
     {years.map((year) => (
       <section class="section news-year" aria-labelledby={`year-${year}`}>
         <h2 class="year-heading" id={`year-${year}`}>
