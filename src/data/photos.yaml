@@ -1,5 +1,14 @@
 title: Photos
 albums:
+- caption: '[2026.11] 연구실 만찬파티'
+  images:
+  - raw_backup/images/d5e3f2ff8e3846d3b3fa8d8e4313cc97bd15fe6e7e51bfb10a4518284159d10f.jpeg
+- caption: '[2026.11] AACL-IJCNLP 2026'
+  images:
+  - raw_backup/images/ce95b40153d0e53beaa6142820dd7ecd9de1f3f9e72eb6b12f3cd095acc8bf25.jpeg
+  - raw_backup/images/d84df331d8ededfad38d425925e07447b385c13af3f763c08dba5c6763f5feab.jpeg
+  - raw_backup/images/d3fd3c00aa823a1f03691e342e3aa1c7fa86758c661ec82a56957602774e59d2.jpeg
+  - raw_backup/images/3faf6fceb55cd826fc2424642c06fbe0d0dd8b6c44cf8aba4852e434f727fe49.jpeg
 - caption: '[2026.09] 개강 및 김진혁 학생
 
     논문 accept 축하파티 '

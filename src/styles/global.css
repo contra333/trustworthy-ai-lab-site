@@ -251,10 +251,10 @@ main {
   min-width: 0;
 }
 .hero h1 {
-  font-size: clamp(2rem, 2.9vw, 3rem);
+  font-size: clamp(2rem, 4.27vw, 3.75rem);
   line-height: 1.16;
-  max-width: none;
-  text-wrap: balance;
+  width: max-content;
+  max-width: calc(200% + 32px);
   margin-bottom: 22px;
 }
 .hero-intro p {
@@ -492,8 +492,6 @@ main {
   gap: 16px 28px;
   margin: 12px 0 36px;
   padding-block: 28px;
-  border-top: 1px solid var(--rule);
-  border-bottom: 1px solid var(--rule);
 }
 .profile-contact dt,
 .profile-contact dd,
@@ -521,7 +519,6 @@ main {
   gap: 20px 32px;
   margin: 48px 0 0;
   padding-top: 36px;
-  border-top: 1px solid var(--rule);
 }
 .contact-page h1 {
   font-size: clamp(2.75rem, 4.8vw, 4.5rem);
@@ -608,7 +605,6 @@ main {
 }
 .alumni li {
   padding-block: 16px;
-  border-bottom: 1px solid var(--rule);
 }
 .jump-links {
   display: flex;
@@ -1044,6 +1040,8 @@ main {
   .hero h1 {
     font-size: 2rem;
     line-height: 1.18;
+    width: auto;
+    max-width: 100%;
     white-space: normal;
     text-wrap: balance;
     margin-bottom: 16px;

@@ -76,10 +76,10 @@ try:
             assert page.locator('.training li').count() == 5
             assert page.locator('.disclosure').count() == 0
             page.goto(f'{origin}{BASE}/photos/')
-            assert page.locator('figure').count() == 40
-            assert page.locator('figure img').count() == 69
-            assert page.locator('figure.album-multi').count() == 15
-            assert page.locator('figcaption').count() == 40
+            assert page.locator('figure').count() == 42
+            assert page.locator('figure img').count() == 74
+            assert page.locator('figure.album-multi').count() == 16
+            assert page.locator('figcaption').count() == 42
             for actual, album in zip(page.locator('figcaption').all_text_contents(), data['photos']['albums']):
                 expected = re.sub(r'\[(\d{4})\.(\d{1,2})\]', lambda m: f'{m[1]}.{int(m[2]):02} ', album['caption'])
                 assert normal(actual) == normal(expected), (actual, expected)
@@ -100,7 +100,7 @@ try:
             contact = normal(page.locator('main').text_content())
             for item in data['contact']['paragraphs'][:3]:
                 assert normal(item) in contact
-            print('PASS: original research, Join Us, Korean news and Contact; 40 albums / 69 photos; 11 publications; 54 archived news items')
+            print('PASS: original research, Join Us, Korean news and Contact; 42 albums / 74 photos; 11 publications; 54 archived news items')
 
             page.route('**/*', lambda route: route.abort() if route.request.resource_type == 'font' else route.continue_())
             for route in ROUTES:
